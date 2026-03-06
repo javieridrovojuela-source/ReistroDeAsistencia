@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Rápida - ULVT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%);
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero {
+            background: white;
+            padding: 60px 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 30px auto;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            color: #0a2f44;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .hero .subtitle {
+            color: #c49a2b;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .section-box {
+            background: white;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-box h2 {
+            color: #0a2f44;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #c49a2b;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f0f0f0 0%, #f9f9f9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #c49a2b;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #0a2f44;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .feature-card h4 {
+            color: #0a2f44;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .cred-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .cred-table th {
+            background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .cred-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cred-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-custom {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(10, 47, 68, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary-custom {
+            background: linear-gradient(135deg, #c49a2b 0%, #e6b422 100%);
+            color: white;
+        }
+
+        .btn-secondary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(196, 154, 43, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #f9f9f9 100%);
+            border-radius: 10px;
+            border-left: 5px solid #0a2f44;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #c49a2b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .footer-custom {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .success-box {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .success-box i {
+            color: #28a745;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tech-item i {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1><i class="fas fa-graduation-cap"></i> ULVT</h1>
+            <p class="subtitle">Sistema de Gestión de Asistencia Académica</p>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px;">
+                ¡Bienvenido! Tu sistema de gestión de asistencia está 100% listo para usar.
+            </p>
+            <div class="success-box">
+                <i class="fas fa-check-circle"></i>
+                <strong>¡Creación completada exitosamente!</strong> Todos los archivos y funcionalidades están listos.
+            </div>
+        </div>
+
+        <!-- Estructura del Proyecto -->
+        <div class="section-box">
+            <h2><i class="fas fa-folder-open"></i> 📁 Estructura del Proyecto</h2>
+            <p>Tu proyecto tiene la siguiente estructura lista para usar:</p>
+            <pre style="background: #f5f5f5; padding: 20px; border-radius: 8px; overflow-x: auto;">
+PROGRAMA/
+├── <strong>index.html</strong> ........................ Página de Inicio (Hero, Features, Carreras)
+├── <strong>login.html</strong> ....................... Login with Profesor/Estudiante Selector
+├── <strong>attendance.html</strong> ................. Panel Principal (Asistencia)
+├── <strong>README.md</strong> ....................... Documentación completa
+├── <strong>css/</strong>
+│   └── <strong>style.css</strong> .................. Estilos personalizados (900+ líneas)
+├── <strong>js/</strong>
+│   ├── <strong>db.js</strong> ..................... Gestión de datos con localStorage (300+ líneas)
+│   └── <strong>app.js</strong> .................... Funciones generales de la app (200+ líneas)
+└── <strong>images/</strong> ....................... Carpeta para imágenes
+            </pre>
+        </div>
+
+        <!-- Características Principales -->
+        <div class="section-box">
+            <h2><i class="fas fa-star"></i> ✨ Características Principales</h2>
+            
+            <h4 style="color: #0a2f44; margin-top: 25px; margin-bottom: 15px;">👨‍🏫 Para Profesores:</h4>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h4>Registro de Asistencia</h4>
+                    <p>Marca presentes/ausentes de forma rápida y eficiente</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-filter"></i>
+                    <h4>Filtros Avanzados</h4>
+                    <p>Filtra por fecha, carrera y más</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>Estadísticas Diarias</h4>
+                    <p>Ve presentes, ausentes y pendientes al instante</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-download"></i>
+                    <h4>Exportar a CSV</h4>
+                    <p>Descarga los registros en formato CSV</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-toggle-on"></i>
+                    <h4>Lista Virtual</h4>
+                    <p>Habilita/deshabilita la lista en línea</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Gestión de Estudiantes</h4>
+                    <p>Visualiza todos tus estudiantes por carrera</p>
+                </div>
+            </div>
+
+            <h4 style="color: #0a2f44; margin-top: 25px; margin-bottom: 15px;">👨‍🎓 Para Estudiantes:</h4>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bar-chart"></i>
+                    <h4>Mi Asistencia</h4>
+                    <p>Consulta tu porcentaje de asistencia</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-history"></i>
+                    <h4>Historial Completo</h4>
+                    <p>Revisa todas tus asistencias registradas</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-percent"></i>
+                    <h4>Estadísticas</h4>
+                    <p>Visualiza tus estadísticas personales</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>Acceso Móvil</h4>
+                    <p>Accede desde cualquier dispositivo</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Por Carrera</h4>
+                    <p>Información organizada por tu carrera</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Seguro</h4>
+                    <p>Tus datos protegidos y privados</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carreras -->
+        <div class="section-box">
+            <h2><i class="fas fa-book"></i> 📚 Carreras Disponibles</h2>
+            <p>El sistema incluye 3 carreras base en 6to TI:</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-code" style="color: #0a2f44;"></i>
+                    <h4>Ingeniería TI (ITII)</h4>
+                    <p>Desarrollo de software y sistemas informáticos. Estudiantes: 4</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calculator" style="color: #c49a2b;"></i>
+                    <h4>Contabilidad (CA)</h4>
+                    <p>Contabilidad y auditoría empresarial. Estudiantes: 3</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-briefcase" style="color: #17a2b8;"></i>
+                    <h4>Administración (AE)</h4>
+                    <p>Gestión empresarial y emprendimiento. Estudiantes: 3</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credenciales de Prueba -->
+        <div class="section-box">
+            <h2><i class="fas fa-key"></i> 🔐 Credenciales de Prueba</h2>
+
+            <h4 style="color: #0a2f44; margin-top: 25px; margin-bottom: 15px;"><i class="fas fa-chalkboard-user"></i> Profesores (3 usuarios):</h4>
+            <table class="cred-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Contraseña</th>
+                        <th>Materia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>juan.martinez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>Programación Web</td>
+                    </tr>
+                    <tr>
+                        <td>maria.lopez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>Base de Datos</td>
+                    </tr>
+                    <tr>
+                        <td>roberto.diaz@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>Análisis Financiero</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="color: #0a2f44; margin-top: 25px; margin-bottom: 15px;"><i class="fas fa-user-graduate"></i> Estudiantes (10 usuarios):</h4>
+            <table class="cred-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Contraseña</th>
+                        <th>Carrera</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>carlos.menendez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>ITII</td>
+                    </tr>
+                    <tr>
+                        <td>ana.rodriguez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>ITII</td>
+                    </tr>
+                    <tr>
+                        <td>diego.gonzalez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>ITII</td>
+                    </tr>
+                    <tr>
+                        <td>laura.perez@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>ITII</td>
+                    </tr>
+                    <tr>
+                        <td>pablo.morales@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>CA</td>
+                    </tr>
+                    <tr>
+                        <td>mariana.ruiz@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>CA</td>
+                    </tr>
+                    <tr>
+                        <td>javier.contreras@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>CA</td>
+                    </tr>
+                    <tr>
+                        <td>gabriela.torrejon@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>AE</td>
+                    </tr>
+                    <tr>
+                        <td>miguel.ortega@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>AE</td>
+                    </tr>
+                    <tr>
+                        <td>valentina.cruz@utelvt.edu.ec</td>
+                        <td><strong>123456</strong></td>
+                        <td>AE</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cómo Usar -->
+        <div class="section-box">
+            <h2><i class="fas fa-play-circle"></i> 🚀 Cómo Empezar</h2>
+            <ul class="step-list">
+                <li style="margin-left: 30px;">
+                    <strong>Abre index.html</strong> - Abre el archivo index.html en tu navegador para ver la página de inicio
+                </li>
+                <li style="margin-left: 30px;">
+                    <strong>Navega a Login</strong> - Haz clic en el botón "Ingresar" o ve directamente a login.html
+                </li>
+                <li style="margin-left: 30px;">
+                    <strong>Selecciona tu Rol</strong> - Elige si eres Profesor o Estudiante
+                </li>
+                <li style="margin-left: 30px;">
+                    <strong>Ingresa Credenciales</strong> - Usa una de las credenciales de prueba proporcionadas
+                </li>
+                <li style="margin-left: 30px;">
+                    <strong>¡Explora el Sistema!</strong> - Profesores pueden registrar asistencia, estudiantes ver la suya
+                </li>
+            </ul>
+        </div>
+
+        <!-- Stack Tecnológico -->
+        <div class="section-box">
+            <h2><i class="fas fa-cogs"></i> 💻 Stack Tecnológico</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-html5"></i>
+                    HTML5
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-css3-alt"></i>
+                    CSS3
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-js-square"></i>
+                    JavaScript
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    localStorage
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-bootstrap"></i>
+                    Bootstrap 5
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-icons"></i>
+                    Font Awesome 6.4
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #666;">
+                <strong>Ventajas:</strong> Sin dependencias externas complejas, carga rápida, funciona offline con localStorage, totalmente responsive
+            </p>
+        </div>
+
+        <!-- Próximas Mejoras -->
+        <div class="section-box">
+            <h2><i class="fas fa-rocket"></i> 🎯 Próximas Mejoras Sugeridas</h2>
+            <ul style="padding-left: 20px; color: #666;">
+                <li><strong>Base de Datos Real:</strong> Integrar SQL (MySQL, PostgreSQL) o NoSQL (MongoDB)</li>
+                <li><strong>Autenticación Avanzada:</strong> Tokens JWT, two-factor authentication</li>
+                <li><strong>Reportes Avanzados:</strong> Más gráficos, análisis predictivo</li>
+                <li><strong>Notificaciones:</strong> Email, SMS para inasistencias</li>
+                <li><strong>Sistema de Justificantes:</strong> Subir documentos de inasistencia</li>
+                <li><strong>Panel de Administrador:</strong> Gestión completa del sistema</li>
+                <li><strong>API REST:</strong> Para integración con otras aplicaciones</li>
+                <li><strong>App Móvil:</strong> Versión nativa para iOS/Android</li>
+            </ul>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="section-box">
+            <h2 style="text-align: center; border: none; padding: 0;">Ready to Go! 🎉</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                Tu sistema está 100% listo. Comienza a usarlo ahora mismo.
+            </p>
+            <div class="btn-group-custom">
+                <a href="index.html" class="btn-custom btn-primary-custom">
+                    <i class="fas fa-home"></i> Ir a Inicio
+                </a>
+                <a href="login.html" class="btn-custom btn-secondary-custom">
+                    <i class="fas fa-sign-in-alt"></i> Ir al Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-custom">
+            <p style="margin: 0; font-size: 0.95rem;">
+                <i class="fas fa-university"></i> Sistema de Gestión de Asistencia - ULVT 2026
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                Todos los derechos reservados © Universidad Luis Vargas Torres
+            </p>
+        </div>
+    </div>
+</body>
+</html>

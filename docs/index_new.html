@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULVT - Universidad Luis Vargas Torres</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .carousel-item {
+            height: 500px;
+        }
+
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 30px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: #e0e0e0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid var(--secondary-color);
+        }
+
+        .btn-action {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            margin: 10px;
+            border-radius: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-university"></i> ULVT
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#caracteristicas">Características</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#carreras">Carreras</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-secondary-custom btn-action" href="login.html">
+                            <i class="fas fa-sign-in-alt"></i> Ingresar
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bienvenido a ULVT</h1>
+                <p class="hero-subtitle">Universidad Luis Vargas Torres</p>
+                <p>Sistema de Gestión de Asistencia Académica - Plataforma Integral para Profesores y Estudiantes</p>
+                
+                <div style="margin-top: 40px;">
+                    <a href="login.html" class="btn btn-secondary-custom btn-action">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Carreras</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Estudiantes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Profesores</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section id="caracteristicas" class="section-custom">
+        <div class="container">
+            <h2 class="section-title">Características Principales</h2>
+            <p class="section-subtitle">Descubre todas las funcionalidades de nuestro sistema</p>
+
+            <div class="features-grid">
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h5 class="card-title">Registro de Asistencia</h5>
+                    <p class="card-text">Sistema digital de toma de lista para profesores con acceso en tiempo real para estudiantes</p>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h5 class="card-title">Reportes Detallados</h5>
+                    <p class="card-text">Análisis completo de asistencia con gráficos y estadísticas por estudiante y carrera</p>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5 class="card-title">Gestión de Usuarios</h5>
+                    <p class="card-text">Control total de profesores, estudiantes y roles dentro de la plataforma</p>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h5 class="card-title">Seguridad</h5>
+                    <p class="card-text">Autenticación segura y control de acceso basado en roles</p>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5 class="card-title">Responsive</h5>
+                    <p class="card-text">Accesible desde cualquier dispositivo: móvil, tablet o computador</p>
+                </div>
+
+                <div class="card-custom">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h5 class="card-title">Rápido y Eficiente</h5>
+                    <p class="card-text">Interfaz ágil y fluida para optimizar el tiempo de clase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carreras -->
+    <section id="carreras" class="section-custom" style="background-color: #f0f0f0;">
+        <div class="container">
+            <h2 class="section-title">Carreras Disponibles</h2>
+            <p class="section-subtitle">Programas académicos en 6to TI</p>
+
+            <div class="row mt-5">
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5 class="card-title">Ingeniería TI</h5>
+                        <p class="card-text">Carrera enfocada en desarrollo de software, sistemas y tecnologías de la información</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Programación Web</li>
+                            <li><i class="fas fa-check-circle"></i> Base de Datos</li>
+                            <li><i class="fas fa-check-circle"></i> Sistemas Operativos</li>
+                            <li><i class="fas fa-check-circle"></i> Redes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #c49a2b 0%, #e6b422 100%);">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h5 class="card-title">Contabilidad</h5>
+                        <p class="card-text">Formación especializada en contabilidad, auditoría y gestión financiera</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Análisis Financiero</li>
+                            <li><i class="fas fa-check-circle"></i> Auditoría</li>
+                            <li><i class="fas fa-check-circle"></i> Tributación</li>
+                            <li><i class="fas fa-check-circle"></i> Contabilidad Gerencial</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon" style="background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h5 class="card-title">Administración</h5>
+                        <p class="card-text">Educación integral en gestión empresarial y administración de organizaciones</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Gestión Empresarial</li>
+                            <li><i class="fas fa-check-circle"></i> Recursos Humanos</li>
+                            <li><i class="fas fa-check-circle"></i> Marketing</li>
+                            <li><i class="fas fa-check-circle"></i> Emprendimiento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section class="section-custom">
+        <div class="container">
+            <h2 class="section-title">¿Por qué ULVT?</h2>
+            <p class="section-subtitle">Razones para confiar en nuestra institución</p>
+
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h5>Educación de Calidad</h5>
+                            <p>Programas académicos actualizados y acordes con las necesidades del mercado laboral</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>Profesores Especializados</h5>
+                            <p>Docentes con experiencia profesional y formación continua en sus áreas</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>Infraestructura Moderna</h5>
+                            <p>Laboratorios equipados y plataformas tecnológicas de última generación</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>Inserción Laboral</h5>
+                            <p>Convenios con empresas líderes para oportunidades de empleo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div style="background: linear-gradient(135deg, #0a2f44 0%, #1e4a6f 100%); padding: 40px; border-radius: 15px; color: white; text-align: center;">
+                        <i class="fas fa-trophy" style="font-size: 4rem; margin-bottom: 20px; display: block; color: #c49a2b;"></i>
+                        <h3 style="margin-bottom: 20px;">Excelencia Académica</h3>
+                        <p style="font-size: 1.1rem; margin-bottom: 20px;">Somos líderes en educación superior, comprometidos con formar profesionales capaces y éticos</p>
+                        <a href="login.html" class="btn btn-warning btn-lg">
+                            <i class="fas fa-arrow-right"></i> Comienza Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section-custom" style="background-color: #f0f0f0;">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <p class="section-subtitle">Estamos aquí para ayudarte</p>
+
+            <div class="row mt-5">
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="card-title">Ubicación</h5>
+                        <p class="card-text">Loja, Ecuador</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5 class="card-title">Teléfono</h5>
+                        <p class="card-text">+593 7 2 57 2215</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5 class="card-title">Email</h5>
+                        <p class="card-text">info@ulvt.edu.ec</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <h4 class="mb-4"><i class="fas fa-paper-plane"></i> Envíanos un mensaje</h4>
+                        <form>
+                            <div class="form-group-custom">
+                                <label>Nombre</label>
+                                <input type="text" placeholder="Tu nombre">
+                            </div>
+                            <div class="form-group-custom">
+                                <label>Email</label>
+                                <input type="email" placeholder="Tu correo">
+                            </div>
+                            <div class="form-group-custom">
+                                <label>Asunto</label>
+                                <input type="text" placeholder="Asunto">
+                            </div>
+                            <div class="form-group-custom">
+                                <label>Mensaje</label>
+                                <textarea rows="5" placeholder="Tu mensaje..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary-custom btn-action">
+                                <i class="fas fa-send"></i> Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-university"></i> ULVT</h5>
+                    <p>Universidad Luis Vargas Torres - Formando profesionales de excelencia desde 1987</p>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#carreras">Carreras</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Redes Sociales</h5>
+                    <div>
+                        <a href="#" style="margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="margin-right: 15px;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2);">
+            <div class="text-center">
+                <p style="margin: 0; opacity: 0.8;">&copy; 2026 Universidad Luis Vargas Torres. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    AppHelper.smoothScroll(target);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

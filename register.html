@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - ULVT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #c41e3a 0%, #27ae60 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .registro-wrapper {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .registro-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #c41e3a;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .subtitulo {
+            color: #27ae60;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .tipo-usuario-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        .tipo-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .tipo-btn:hover {
+            border-color: #c41e3a;
+            color: #c41e3a;
+        }
+
+        .tipo-btn.active {
+            background: linear-gradient(135deg, #c41e3a 0%, #27ae60 100%);
+            color: white;
+            border-color: #c41e3a;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c41e3a;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            border-color: #c41e3a;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0 20px;
+        }
+
+        .btn-registrar {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1428 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            flex: 1;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-registrar:hover {
+            background: linear-gradient(135deg, #8b1428 0%, #c41e3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4);
+            color: white;
+        }
+
+        .btn-volver {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            flex: 1;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-volver:hover {
+            background: linear-gradient(135deg, #229954 0%, #27ae60 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+            color: white;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-social {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-social:hover {
+            border-color: #c41e3a;
+            color: #c41e3a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
+        }
+
+        .btn-social i {
+            font-size: 1.3rem;
+        }
+
+        .link-login {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .link-login a {
+            color: #c41e3a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-login a:hover {
+            color: #27ae60;
+            text-decoration: underline;
+        }
+
+        .logo-section {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="registro-wrapper">
+        <div class="registro-container" id="registroContainer">
+            <div class="logo-section">
+                <img src="images/images.png" alt="Logo ULVT" class="logo-img">
+                <div>
+                    <h2 style="margin: 0;"><i class="fas fa-user-plus"></i> Registro</h2>
+                </div>
+            </div>
+            <div class="subtitulo">UNIVERSIDAD LUIS VARGAS TORRES</div>
+
+            <!-- Selector de tipo de usuario -->
+            <div class="tipo-usuario-selector">
+                <button type="button" class="tipo-btn active" onclick="selectTipoUsuario('estudiante')">
+                    <div style="font-size: 1.5rem; margin-bottom: 5px;"><i class="fas fa-user-graduate"></i></div>
+                    <div>Estudiante</div>
+                </button>
+                <button type="button" class="tipo-btn" onclick="selectTipoUsuario('profesor')">
+                    <div style="font-size: 1.5rem; margin-bottom: 5px;"><i class="fas fa-chalkboard-user"></i></div>
+                    <div>Profesor</div>
+                </button>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <form id="registroForm">
+                <div class="input-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Juan Carlos Martínez" required>
+                    <div class="error-message" id="nombreError"><i class="fas fa-exclamation-circle"></i> Campo requerido</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Correo Electrónico</label>
+                    <div style="display: flex; align-items: center;">
+                        <input type="text" id="emailUser" placeholder="juan.carlos" style="flex: 1; border-radius: 10px 0 0 10px;">
+                        <span style="background: #e0e0e0; padding: 14px 10px; font-weight: 600; color: #666; border-radius: 0 10px 10px 0;">@utelvt.edu.ec</span>
+                    </div>
+                    <div class="error-message" id="emailError"><i class="fas fa-exclamation-circle"></i> Correo inválido</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+                    <div class="error-message" id="passwordError"><i class="fas fa-exclamation-circle"></i> Mínimo 6 caracteres</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="passwordConfirm">Confirmar Contraseña</label>
+                    <input type="password" id="passwordConfirm" placeholder="Confirma tu contraseña" required>
+                    <div class="error-message" id="passwordConfirmError"><i class="fas fa-exclamation-circle"></i> Las contraseñas no coinciden</div>
+                </div>
+
+                <!-- Selector de carrera solo para estudiantes -->
+                <div class="input-group" id="carreraGroup">
+                    <label for="carrera">Carrera</label>
+                    <select id="carrera">
+                        <option value="ITII">Ingeniería de Tecnologías de la Información</option>
+                        <option value="CA">Contabilidad y Auditoría</option>
+                        <option value="AE">Administración de Empresas</option>
+                    </select>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="btn-group">
+                    <button type="button" class="btn-registrar" onclick="procesarRegistro()">
+                        <i class="fas fa-check-circle"></i> Registrarse
+                    </button>
+                    <button type="button" class="btn-volver" onclick="window.location.href='login.html'">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                </div>
+
+                <div class="link-login">
+                    ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>O regístrate con</span>
+            </div>
+
+            <!-- Botones de Google -->
+            <div class="social-buttons">
+                <button class="btn-social" onclick="loginGoogle()">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="btn-social" onclick="loginMicrosoft()">
+                    <i class="fab fa-microsoft"></i> Microsoft
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let tipoUsuarioActual = 'estudiante';
+
+        // Seleccionar tipo de usuario
+        function selectTipoUsuario(tipo) {
+            tipoUsuarioActual = tipo;
+            document.querySelectorAll('.tipo-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.tipo-btn').classList.add('active');
+
+            // Mostrar/ocultar selector de carrera
+            const carreraGroup = document.getElementById('carreraGroup');
+            if (tipo === 'estudiante') {
+                carreraGroup.classList.remove('hidden');
+            } else {
+                carreraGroup.classList.add('hidden');
+            }
+
+            limpiarFormulario();
+        }
+
+        // Limpiar formulario
+        function limpiarFormulario() {
+            document.getElementById('nombre').value = '';
+            document.getElementById('emailUser').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('passwordConfirm').value = '';
+            limpiarErrores();
+        }
+
+        // Limpiar errores
+        function limpiarErrores() {
+            document.querySelectorAll('.error-message').forEach(err => {
+                err.style.display = 'none';
+            });
+        }
+
+        // Mostrar error
+        function mostrarError(elementId, mostrar) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.style.display = mostrar ? 'block' : 'none';
+            }
+        }
+
+        // Validar nombre
+        function validarNombre(nombre) {
+            return nombre.trim().length >= 3;
+        }
+
+        // Validar usuario de email
+        function validarEmailUser(emailUser) {
+            const regex = /^[a-zA-Z0-9._-]+$/;
+            return emailUser.trim().length > 0 && regex.test(emailUser);
+        }
+
+        // Procesar registro
+        function procesarRegistro() {
+            limpiarErrores();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const emailUser = document.getElementById('emailUser').value.trim();
+            const password = document.getElementById('password').value;
+            const passwordConfirm = document.getElementById('passwordConfirm').value;
+            const carrera = document.getElementById('carrera').value;
+
+            // Validaciones
+            let valido = true;
+
+            if (!validarNombre(nombre)) {
+                mostrarError('nombreError', true);
+                valido = false;
+            }
+
+            if (!validarEmailUser(emailUser)) {
+                mostrarError('emailError', true);
+                valido = false;
+            }
+
+            if (!AppHelper.validatePassword(password)) {
+                mostrarError('passwordError', true);
+                valido = false;
+            }
+
+            if (password !== passwordConfirm) {
+                mostrarError('passwordConfirmError', true);
+                valido = false;
+            }
+
+            if (!valido) {
+                AppHelper.showNotification('Por favor completa correctamente todos los campos', 'error');
+                return;
+            }
+
+            // Construir email completo
+            const email = emailUser + '@utelvt.edu.ec';
+
+            // Registrar usuario
+            const result = db.registrarUsuario(email, password, nombre, tipoUsuarioActual, carrera);
+
+            if (result.success) {
+                AppHelper.showNotification('¡Registro exitoso! Redirigiendo al login...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                // Si el error es que ya existe, intenta login automático
+                if (result.message.includes('ya está registrado')) {
+                    AppHelper.showNotification('Este correo ya está registrado. Intenta iniciar sesión', 'warning');
+                } else {
+                    AppHelper.showNotification(result.message, 'error');
+                }
+            }
+        }
+
+        // Funciones para login social (diseño solo por ahora)
+        function loginGoogle() {
+            AppHelper.showNotification('Integración de Google en desarrollo', 'info');
+        }
+
+        function loginMicrosoft() {
+            AppHelper.showNotification('Integración de Microsoft en desarrollo', 'info');
+        }
+
+        // Validación en tiempo real
+        document.getElementById('nombre').addEventListener('input', function() {
+            if (this.value.length > 0) {
+                mostrarError('nombreError', !validarNombre(this.value));
+            } else {
+                mostrarError('nombreError', false);
+            }
+        });
+
+        document.getElementById('emailUser').addEventListener('input', function() {
+            if (this.value.length > 0) {
+                mostrarError('emailError', !validarEmailUser(this.value));
+            } else {
+                mostrarError('emailError', false);
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            if (this.value.length > 0) {
+                mostrarError('passwordError', !AppHelper.validatePassword(this.value));
+            }
+            validarCoincidencia();
+        });
+
+        document.getElementById('passwordConfirm').addEventListener('input', function() {
+            validarCoincidencia();
+        });
+
+        function validarCoincidencia() {
+            const password = document.getElementById('password').value;
+            const passwordConfirm = document.getElementById('passwordConfirm').value;
+            if (passwordConfirm.length > 0) {
+                mostrarError('passwordConfirmError', password !== passwordConfirm);
+            } else {
+                mostrarError('passwordConfirmError', false);
+            }
+        }
+
+        // Permitir Enter para enviar
+        document.getElementById('registroForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                procesarRegistro();
+            }
+        });
+    </script>
+</body>
+</html>
